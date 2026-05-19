@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1,
+    "name": "Macramé-Tricotage",
+    "duration": "1,5 — 3 mois",
+    "price": "100 000 — 150 000 FCFA",
+    "description": "Apprenez les techniques de macramé et tricotage pour créer des sacs, chaussures, vêtements, accessoires et ameublement.",
+    "modules": ["Introduction au macramé", "Techniques de base", "Création de sacs", "Fabrication de chaussures", "Vêtements mode", "Ameublement"],
+    "icon": "faLaptopCode",
+    "color": "green"
+  },
+  {
+    "id": 2,
+    "name": "Teinture de Pagne",
+    "duration": "1 — 2 mois",
+    "price": "80 000 — 120 000 FCFA",
+    "description": "Maîtrisez l'art de la teinture artisanale sur pagne.",
+    "modules": ["Introduction aux colorants", "Techniques traditionnelles", "Création de motifs", "Teinture de pagnes", "Revêtements", "Décoration textile"],
+    "icon": "faPaintbrush",
+    "color": "yellow"
+  }
+]

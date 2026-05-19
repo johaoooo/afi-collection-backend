@@ -1,0 +1,122 @@
+[
+  {
+    "id": 1,
+    "title": "Sac Élégance",
+    "description": "Sac macramé fait main",
+    "category": "afisac",
+    "image": "https://picsum.photos/id/20/600/400",
+    "thumbnail": "https://picsum.photos/id/20/200/200",
+    "likes": 45,
+    "date": "2026"
+  },
+  {
+    "id": 2,
+    "title": "Sandales Royales",
+    "description": "Chaussures artisanales",
+    "category": "afisac",
+    "image": "https://picsum.photos/id/21/600/400",
+    "thumbnail": "https://picsum.photos/id/21/200/200",
+    "likes": 32,
+    "date": "2026"
+  },
+  {
+    "id": 3,
+    "title": "Collection Printemps",
+    "description": "Nouvelle collection",
+    "category": "afisac",
+    "image": "https://picsum.photos/id/22/600/400",
+    "thumbnail": "https://picsum.photos/id/22/200/200",
+    "likes": 67,
+    "date": "2025"
+  },
+  {
+    "id": 4,
+    "title": "Faso Dan Fani",
+    "description": "Tissu traditionnel",
+    "category": "textile",
+    "image": "https://picsum.photos/id/23/600/400",
+    "thumbnail": "https://picsum.photos/id/23/200/200",
+    "likes": 89,
+    "date": "2026"
+  },
+  {
+    "id": 5,
+    "title": "Teinture Artisanale",
+    "description": "Couleurs naturelles",
+    "category": "textile",
+    "image": "https://picsum.photos/id/24/600/400",
+    "thumbnail": "https://picsum.photos/id/24/200/200",
+    "likes": 56,
+    "date": "2025"
+  },
+  {
+    "id": 6,
+    "title": "Tissage Traditionnel",
+    "description": "Savoir-faire ancestral",
+    "category": "textile",
+    "image": "https://picsum.photos/id/25/600/400",
+    "thumbnail": "https://picsum.photos/id/25/200/200",
+    "likes": 78,
+    "date": "2026"
+  },
+  {
+    "id": 7,
+    "title": "Collier Macramé",
+    "description": "Bijoux faits main",
+    "category": "mode",
+    "image": "https://picsum.photos/id/26/600/400",
+    "thumbnail": "https://picsum.photos/id/26/200/200",
+    "likes": 123,
+    "date": "2026"
+  },
+  {
+    "id": 8,
+    "title": "Ceinture Gold",
+    "description": "Accessoire tendance",
+    "category": "mode",
+    "image": "https://picsum.photos/id/27/600/400",
+    "thumbnail": "https://picsum.photos/id/27/200/200",
+    "likes": 45,
+    "date": "2025"
+  },
+  {
+    "id": 9,
+    "title": "Boucles d'Oreilles",
+    "description": "Collection prestige",
+    "category": "mode",
+    "image": "https://picsum.photos/id/28/600/400",
+    "thumbnail": "https://picsum.photos/id/28/200/200",
+    "likes": 67,
+    "date": "2026"
+  },
+  {
+    "id": 10,
+    "title": "Farine de Soja",
+    "description": "Produit local",
+    "category": "agro",
+    "image": "https://picsum.photos/id/29/600/400",
+    "thumbnail": "https://picsum.photos/id/29/200/200",
+    "likes": 34,
+    "date": "2026"
+  },
+  {
+    "id": 11,
+    "title": "Atelier Macramé",
+    "description": "CFP Dorcas",
+    "category": "formation",
+    "image": "https://picsum.photos/id/31/600/400",
+    "thumbnail": "https://picsum.photos/id/31/200/200",
+    "likes": 56,
+    "date": "2026"
+  },
+  {
+    "id": 12,
+    "title": "Foire de Paris",
+    "description": "Participation 2025",
+    "category": "evenements",
+    "image": "https://picsum.photos/id/33/600/400",
+    "thumbnail": "https://picsum.photos/id/33/200/200",
+    "likes": 234,
+    "date": "2025"
+  }
+]

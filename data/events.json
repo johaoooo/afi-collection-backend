@@ -1,0 +1,135 @@
+[
+  {
+    "id": 1,
+    "title": "Prix Africain de l'Artisanat",
+    "location": "Lomé, Togo",
+    "type": "Distinction",
+    "icon": "faTrophy",
+    "color": "yellow",
+    "date": "15 Mars 2026",
+    "description": "AFI Collection a été récompensée du Prix Africain de l'Artisanat le plus populaire, reconnaissant l'excellence de ses créations et son impact sur le développement de l'artisanat ouest-africain.",
+    "participants": 500,
+    "photos": [
+      "https://picsum.photos/id/104/800/600",
+      "https://picsum.photos/id/105/800/600",
+      "https://picsum.photos/id/106/800/600"
+    ],
+    "videoUrl": "https://www.youtube.com/embed/dQw4w9WgXcQ",
+    "videoThumbnail": "https://img.youtube.com/vi/dQw4w9WgXcQ/maxresdefault.jpg",
+    "year": 2026
+  },
+  {
+    "id": 2,
+    "title": "Titre d'Ambassadrice GRAAD GLOBAL",
+    "location": "Londres, Royaume-Uni",
+    "type": "Cérémonie",
+    "icon": "faAward",
+    "color": "green",
+    "date": "10 Novembre 2025",
+    "description": "Mme TOSSA a reçu le titre d'Ambassadrice GRAAD GLOBAL pour son engagement en faveur de l'artisanat féminin en Afrique.",
+    "participants": 300,
+    "photos": [
+      "https://picsum.photos/id/107/800/600",
+      "https://picsum.photos/id/108/800/600"
+    ],
+    "videoUrl": "https://www.youtube.com/embed/dQw4w9WgXcQ",
+    "videoThumbnail": "https://img.youtube.com/vi/dQw4w9WgXcQ/maxresdefault.jpg",
+    "year": 2025
+  },
+  {
+    "id": 3,
+    "title": "Foire Internationale de l'Artisanat",
+    "location": "Paris, France",
+    "type": "Foire",
+    "icon": "faBuilding",
+    "color": "green",
+    "date": "15-20 Septembre 2025",
+    "description": "Participation à la Foire Internationale de l'Artisanat de Paris, représentant le Bénin aux côtés d'artisans du monde entier.",
+    "participants": 2000,
+    "photos": [
+      "https://picsum.photos/id/109/800/600",
+      "https://picsum.photos/id/110/800/600",
+      "https://picsum.photos/id/111/800/600",
+      "https://picsum.photos/id/112/800/600"
+    ],
+    "videoUrl": "https://www.youtube.com/embed/dQw4w9WgXcQ",
+    "videoThumbnail": "https://img.youtube.com/vi/dQw4w9WgXcQ/maxresdefault.jpg",
+    "year": 2025
+  },
+  {
+    "id": 4,
+    "title": "Foire Régionale OAFPA",
+    "location": "Dakar, Sénégal",
+    "type": "Foire",
+    "icon": "faGlobe",
+    "color": "yellow",
+    "date": "5-12 Décembre 2024",
+    "description": "AFI Collection a exposé ses créations lors de la Foire Régionale OAFPA, rencontrant un vif succès auprès du public sénégalais.",
+    "participants": 1500,
+    "photos": [
+      "https://picsum.photos/id/113/800/600",
+      "https://picsum.photos/id/114/800/600",
+      "https://picsum.photos/id/115/800/600"
+    ],
+    "videoUrl": "https://www.youtube.com/embed/dQw4w9WgXcQ",
+    "videoThumbnail": "https://img.youtube.com/vi/dQw4w9WgXcQ/maxresdefault.jpg",
+    "year": 2024
+  },
+  {
+    "id": 5,
+    "title": "Salon de la Femme Entrepreneur",
+    "location": "Abidjan, Côte d'Ivoire",
+    "type": "Salon",
+    "icon": "faUsers",
+    "color": "green",
+    "date": "20-25 Octobre 2024",
+    "description": "Participation au Salon de la Femme Entrepreneur, partageant son parcours et ses créations.",
+    "participants": 800,
+    "photos": [
+      "https://picsum.photos/id/116/800/600",
+      "https://picsum.photos/id/117/800/600"
+    ],
+    "videoUrl": "https://www.youtube.com/embed/dQw4w9WgXcQ",
+    "videoThumbnail": "https://img.youtube.com/vi/dQw4w9WgXcQ/maxresdefault.jpg",
+    "year": 2024
+  },
+  {
+    "id": 6,
+    "title": "Foire Nationale de l'Artisanat",
+    "location": "Cotonou, Bénin",
+    "type": "Foire",
+    "icon": "faBuilding",
+    "color": "yellow",
+    "date": "1-10 Décembre 2023",
+    "description": "Présentation des collections AFISAC, AFI Textile et AFI Mode lors de la Foire Nationale de l'Artisanat à Cotonou.",
+    "participants": 3000,
+    "photos": [
+      "https://picsum.photos/id/118/800/600",
+      "https://picsum.photos/id/119/800/600",
+      "https://picsum.photos/id/120/800/600",
+      "https://picsum.photos/id/121/800/600",
+      "https://picsum.photos/id/122/800/600"
+    ],
+    "videoUrl": "https://www.youtube.com/embed/dQw4w9WgXcQ",
+    "videoThumbnail": "https://img.youtube.com/vi/dQw4w9WgXcQ/maxresdefault.jpg",
+    "year": 2023
+  },
+  {
+    "id": 7,
+    "title": "Médaille d'Or de l'Artisanat Béninois",
+    "location": "Porto-Novo, Bénin",
+    "type": "Distinction",
+    "icon": "faMedal",
+    "color": "green",
+    "date": "15 Juin 2023",
+    "description": "Mme TOSSA a reçu la Médaille d'Or de l'Artisanat Béninois pour l'ensemble de sa carrière.",
+    "participants": 200,
+    "photos": [
+      "https://picsum.photos/id/123/800/600",
+      "https://picsum.photos/id/124/800/600"
+    ],
+    "videoUrl": "https://www.youtube.com/embed/dQw4w9WgXcQ",
+    "videoThumbnail": "https://img.youtube.com/vi/dQw4w9WgXcQ/maxresdefault.jpg",
+    "year": 2023
+  }
+]

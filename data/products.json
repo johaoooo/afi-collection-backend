@@ -1,0 +1,73 @@
+[
+  {
+    "id": 1,
+    "name": "Sac Élégance",
+    "price": 25000,
+    "category": "sac",
+    "icon": "👜",
+    "description": "Sac macramé fait main",
+    "popularity": 45,
+    "image": null
+  },
+  {
+    "id": 2,
+    "name": "Sac Bohème Royal",
+    "price": 32000,
+    "category": "sac",
+    "icon": "🎒",
+    "description": "Sac en pagne tissé",
+    "popularity": 32,
+    "image": null
+  },
+  {
+    "id": 3,
+    "name": "Mini Pagne Chic",
+    "price": 15000,
+    "category": "sac",
+    "icon": "👝",
+    "description": "Mini sac cérémonie",
+    "popularity": 28,
+    "image": null
+  },
+  {
+    "id": 4,
+    "name": "Sandales Royales",
+    "price": 22000,
+    "category": "chaussure",
+    "icon": "👡",
+    "description": "Sandales en macramé",
+    "popularity": 38,
+    "image": null
+  },
+  {
+    "id": 5,
+    "name": "Mocassins Pagne",
+    "price": 35000,
+    "category": "chaussure",
+    "icon": "👞",
+    "description": "Mocassins tissés",
+    "popularity": 25,
+    "image": null
+  },
+  {
+    "id": 6,
+    "name": "Chaussures Cérémonie",
+    "price": 40000,
+    "category": "chaussure",
+    "icon": "👠",
+    "description": "Chaussures pagne",
+    "popularity": 20,
+    "image": null
+  },
+  {
+    "id": 7,
+    "name": "testProduit",
+    "price": 30000,
+    "category": "sac",
+    "icon": "👜",
+    "description": "sac macrame",
+    "popularity": 0,
+    "image": "/uploads/1779113664823-333179137.png",
+    "thumbnail": "/thumbnails/thumb-1779113664823-333179137.jpg"
+  }
+]

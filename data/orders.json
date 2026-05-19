@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1,
+    "orderNumber": "AFI-2026-0001",
+    "customerName": "Jean Dupont",
+    "email": "jean.dupont@email.com",
+    "phone": "+229 01 23 45 67",
+    "address": "Cotonou, Bénin",
+    "items": [
+      { "id": 1, "name": "Sac Élégance", "price": 25000, "quantity": 1 },
+      { "id": 4, "name": "Sandales Royales", "price": 22000, "quantity": 2 }
+    ],
+    "total": 69000,
+    "status": "pending",
+    "paymentMethod": "MTN Mobile Money",
+    "notes": "",
+    "createdAt": "2026-05-18T10:30:00.000Z",
+    "updatedAt": "2026-05-18T10:30:00.000Z"
+  },
+  {
+    "id": 2,
+    "orderNumber": "AFI-2026-0002",
+    "customerName": "Marie Koné",
+    "email": "marie.kone@email.com",
+    "phone": "+229 98 76 54 32",
+    "address": "Abomey-Calavi, Bénin",
+    "items": [
+      { "id": 2, "name": "Sac Bohème Royal", "price": 32000, "quantity": 1 },
+      { "id": 7, "name": "Collier Macramé Royal", "price": 12000, "quantity": 1 }
+    ],
+    "total": 44000,
+    "status": "confirmed",
+    "paymentMethod": "Moov Money",
+    "notes": "Livraison souhaitée le soir",
+    "createdAt": "2026-05-17T15:20:00.000Z",
+    "updatedAt": "2026-05-18T09:15:00.000Z"
+  }
+]

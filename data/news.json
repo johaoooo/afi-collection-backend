@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "title": "Prix Africain de l'Artisanat",
+    "description": "AFI Collection récompensée à Lomé, Togo",
+    "date": "Mars 2026",
+    "icon": "trophy",
+    "color": "bg-afi-yellow"
+  },
+  {
+    "id": 2,
+    "title": "Nouvelle Collection",
+    "description": "Découvrez les créations AFI Mode Printemps 2026",
+    "date": "Jan 2026",
+    "icon": "gem",
+    "color": "bg-afi-green"
+  },
+  {
+    "id": 3,
+    "title": "Ambassadrice GRAAD",
+    "description": "Mme TOSSA honorée à Londres",
+    "date": "Déc 2025",
+    "icon": "award",
+    "color": "bg-afi-red"
+  }
+]

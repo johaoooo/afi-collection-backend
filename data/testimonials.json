@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1,
+    "name": "Marie K.",
+    "role": "Ambassadrice AFI",
+    "message": "Une qualité exceptionnelle et un service irréprochable.",
+    "videoUrl": "https://www.youtube.com/embed/dQw4w9WgXcQ",
+    "thumbnail": "https://img.youtube.com/vi/dQw4w9WgXcQ/maxresdefault.jpg",
+    "duration": "2:34",
+    "note": 5,
+    "active": true,
+    "order": 1
+  },
+  {
+    "id": 2,
+    "name": "Dr. Jean B.",
+    "role": "Partenaire commercial",
+    "message": "AFI Collection représente l'excellence de l'artisanat africain.",
+    "videoUrl": "https://www.youtube.com/embed/dQw4w9WgXcQ",
+    "thumbnail": "https://img.youtube.com/vi/dQw4w9WgXcQ/maxresdefault.jpg",
+    "duration": "3:12",
+    "note": 5,
+    "active": true,
+    "order": 2
+  },
+  {
+    "id": 3,
+    "name": "Sarah A.",
+    "role": "Diplômée CFP Dorcas",
+    "message": "Grâce à la formation, j'ai pu créer ma propre entreprise.",
+    "videoUrl": "https://www.youtube.com/embed/dQw4w9WgXcQ",
+    "thumbnail": "https://img.youtube.com/vi/dQw4w9WgXcQ/maxresdefault.jpg",
+    "duration": "4:01",
+    "note": 5,
+    "active": true,
+    "order": 3
+  }
+]
