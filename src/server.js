@@ -74,6 +74,34 @@ app.put('/api/admin/orders/:id', authAdmin, (req, res) => { const o = orders.fin
 app.get('/api/admin/users', authAdmin, (req, res) => res.json(users));
 app.delete('/api/admin/users/:id', authAdmin, (req, res) => { users = users.filter(u => u.id !== parseInt(req.params.id)); res.json({}); });
 
+app.put("/api/admin/messages/:id", authAdmin, (req, res) => {
+
+  const id = parseInt(req.params.id);
+
+  const index = messages.findIndex(m => m.id === id);
+
+  if (index !== -1) {
+
+    messages[index] = { ...messages[index], ...req.body };
+
+    res.json(messages[index]);
+
+  } else {
+
+    res.status(404).json({});
+
+  }
+
+});
+app.post("/api/admin/messages", authAdmin, (req, res) => {
+
+  const newMessage = { ...req.body, id: nextId.messages++, createdAt: new Date() };
+
+  messages.push(newMessage);
+
+  res.status(201).json(newMessage);
+
+});
 // Routes Messages
 app.get('/api/admin/messages', authAdmin, (req, res) => res.json(messages));
 app.delete('/api/admin/messages/:id', authAdmin, (req, res) => { messages = messages.filter(m => m.id !== parseInt(req.params.id)); res.json({}); });
@@ -179,6 +207,24 @@ app.get("/api/testimonials/active", (req, res) => {
 });
 
 // Routes publiques
+app.post("/api/messages", (req, res) => {
+
+  const newMessage = { ...req.body, id: nextId.messages++, createdAt: new Date(), read: false };
+
+  messages.push(newMessage);
+
+  res.status(201).json({ message: "Message envoyé", id: newMessage.id });
+
+});
+app.post("/api/messages", (req, res) => {
+
+  const newMessage = { ...req.body, id: nextId.messages++, createdAt: new Date(), read: false };
+
+  messages.push(newMessage);
+
+  res.status(201).json({ message: "Message envoyé avec succès", id: newMessage.id });
+
+});
 app.get("/api/formations", (req, res) => { res.json(formations); });
 app.get('/api/products', (req, res) => res.json(products));
 app.get('/api/gallery', (req, res) => res.json(gallery));
