@@ -19,6 +19,7 @@ let orders = [];
 let users = [{ id: 1, name: "Admin", email: "admin@afi-collection.com", role: "admin" }];
 let messages = [];
 let testimonials = [];
+let videoUrl = "";
 let formations = [];
 let settings = {
   siteName: "AFI Collection", contactEmail: "contact@afi-collection.com",
@@ -78,6 +79,39 @@ app.get('/api/admin/messages', authAdmin, (req, res) => res.json(messages));
 app.delete('/api/admin/messages/:id', authAdmin, (req, res) => { messages = messages.filter(m => m.id !== parseInt(req.params.id)); res.json({}); });
 
 // Routes Témoignages
+app.delete("/api/admin/testimonials/:id", authAdmin, (req, res) => {
+
+  const id = parseInt(req.params.id);
+
+  testimonials = testimonials.filter(t => t.id !== id);
+
+  res.json({ message: "Témoignage supprimé" });
+
+});
+
+app.put("/api/admin/testimonials/:id", authAdmin, (req, res) => {
+
+  const id = parseInt(req.params.id);
+
+  const index = testimonials.findIndex(t => t.id === id);
+
+  if (index !== -1) {
+
+    testimonials[index] = { ...testimonials[index], ...req.body };
+
+    res.json(testimonials[index]);
+
+  } else {
+
+    res.status(404).json({ message: "Témoignage non trouvé" });
+
+  }
+
+});
+app.delete("/api/admin/testimonials/:id", authAdmin, (req, res) => { testimonials = testimonials.filter(t => t.id !== parseInt(req.params.id)); res.json({ message: "Supprimé" }); });
+app.get("/api/admin/testimonial", authAdmin, (req, res) => res.json(testimonials));
+
+app.post("/api/admin/testimonial", authAdmin, (req, res) => { const t = { ...req.body, id: nextId.testimonials++ }; testimonials.push(t); res.status(201).json(t); });
 app.get('/api/admin/testimonials', authAdmin, (req, res) => res.json(testimonials));
 app.post('/api/admin/testimonials', authAdmin, (req, res) => { const t = { ...req.body, id: nextId.testimonials++ }; testimonials.push(t); res.status(201).json(t); });
 app.put('/api/admin/testimonials/:id', authAdmin, (req, res) => { const id = parseInt(req.params.id); const i = testimonials.findIndex(t => t.id === id); if (i !== -1) { testimonials[i] = { ...testimonials[i], ...req.body }; res.json(testimonials[i]); } else res.status(404).json({}); });
@@ -93,7 +127,59 @@ app.delete('/api/admin/formations/:id', authAdmin, (req, res) => { formations = 
 app.get('/api/admin/settings', authAdmin, (req, res) => res.json(settings));
 app.put('/api/admin/settings', authAdmin, (req, res) => { settings = { ...settings, ...req.body }; res.json(settings); });
 
+// Routes Témoignages publics
+app.delete("/api/admin/testimonials/:id", authAdmin, (req, res) => {
+
+  const id = parseInt(req.params.id);
+
+  testimonials = testimonials.filter(t => t.id !== id);
+
+  res.json({ message: "Témoignage supprimé" });
+
+});
+
+app.put("/api/admin/testimonials/:id", authAdmin, (req, res) => {
+
+  const id = parseInt(req.params.id);
+
+  const index = testimonials.findIndex(t => t.id === id);
+
+  if (index !== -1) {
+
+    testimonials[index] = { ...testimonials[index], ...req.body };
+
+    res.json(testimonials[index]);
+
+  } else {
+
+    res.status(404).json({ message: "Témoignage non trouvé" });
+
+  }
+
+});
+app.delete("/api/admin/testimonials/:id", authAdmin, (req, res) => { testimonials = testimonials.filter(t => t.id !== parseInt(req.params.id)); res.json({ message: "Supprimé" }); });
+app.get("/api/admin/testimonial", authAdmin, (req, res) => res.json(testimonials));
+
+app.post("/api/admin/testimonial", authAdmin, (req, res) => { const t = { ...req.body, id: nextId.testimonials++ }; testimonials.push(t); res.status(201).json(t); });
+
+app.get("/api/testimonials", (req, res) => {
+
+  const activeTestimonials = testimonials.filter(t => t.active === true);
+
+  res.json(activeTestimonials);
+
+});
+
+app.get("/api/testimonials/active", (req, res) => {
+
+  const activeTestimonials = testimonials.filter(t => t.active === true);
+
+  res.json(activeTestimonials);
+
+});
+
 // Routes publiques
+app.get("/api/formations", (req, res) => { res.json(formations); });
 app.get('/api/products', (req, res) => res.json(products));
 app.get('/api/gallery', (req, res) => res.json(gallery));
 app.get('/api/news', (req, res) => res.json(news));
