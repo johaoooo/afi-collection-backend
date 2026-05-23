@@ -8,7 +8,17 @@ dotenv.config();
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-app.use(cors({ origin: ['http://localhost:3000', 'http://localhost:3001', 'http://localhost:5173'] }));
+// ✅ CORS corrigé avec domaine Vercel
+app.use(cors({
+  origin: [
+    'http://localhost:3000',
+    'http://localhost:3001',
+    'http://localhost:5173',
+    'https://afi-collection.vercel.app',
+    /\.vercel\.app$/
+  ],
+  credentials: true
+}));
 app.use(express.json());
 
 // ============ AUTHENTIFICATION ADMIN ============
@@ -227,12 +237,11 @@ app.post('/api/messages', async (req, res) => {
 
 // ============ AUTHENTIFICATION UTILISATEURS ============
 
-// Inscription avec hashage bcrypt
+// Inscription
 app.post('/api/register', async (req, res) => {
   try {
     const { name, email, password, phone } = req.body;
 
-    // Validation basique
     if (!name || !email || !password) {
       return res.status(400).json({ message: "Champs obligatoires manquants" });
     }
@@ -242,7 +251,6 @@ app.post('/api/register', async (req, res) => {
       return res.status(400).json({ message: "Cet email est déjà utilisé" });
     }
 
-    // Hash du mot de passe
     const hashedPassword = await bcrypt.hash(password, 10);
 
     const user = await prisma.user.create({
@@ -265,36 +273,35 @@ app.post('/api/register', async (req, res) => {
   }
 });
 
-// Connexion avec bcrypt
+// Connexion
 app.post('/api/login', async (req, res) => {
   try {
     const { email, password } = req.body;
-    
+
     const user = await prisma.user.findUnique({ where: { email } });
-    
+
     if (!user) {
       return res.status(401).json({ message: "Email ou mot de passe incorrect" });
     }
-    
-    // Comparer avec bcrypt
+
     const isValidPassword = await bcrypt.compare(password, user.password);
-    
+
     if (!isValidPassword) {
       return res.status(401).json({ message: "Email ou mot de passe incorrect" });
     }
-    
+
     if (user.status !== "active") {
       return res.status(403).json({ message: "Compte désactivé" });
     }
-    
+
     await prisma.user.update({
       where: { id: user.id },
       data: { lastLogin: new Date() }
     });
-    
+
     const { password: _, ...userWithoutPassword } = user;
     const token = Buffer.from(JSON.stringify({ id: user.id, email: user.email, role: user.role })).toString('base64');
-    
+
     res.json({ token, user: userWithoutPassword, message: "Connexion réussie" });
   } catch (error) {
     console.error("❌ Erreur login:", error);
@@ -306,7 +313,7 @@ app.post('/api/login', async (req, res) => {
 app.get('/api/profile', async (req, res) => {
   const token = req.headers.authorization?.split(' ')[1];
   if (!token) return res.status(401).json({ message: "Non autorisé" });
-  
+
   try {
     const decoded = JSON.parse(Buffer.from(token, 'base64').toString());
     const user = await prisma.user.findUnique({
@@ -323,7 +330,7 @@ app.get('/api/profile', async (req, res) => {
 app.put('/api/profile', async (req, res) => {
   const token = req.headers.authorization?.split(' ')[1];
   if (!token) return res.status(401).json({ message: "Non autorisé" });
-  
+
   try {
     const decoded = JSON.parse(Buffer.from(token, 'base64').toString());
     const { name, email, phone } = req.body;
@@ -342,7 +349,7 @@ app.put('/api/profile', async (req, res) => {
 app.get('/api/client/orders', async (req, res) => {
   const token = req.headers.authorization?.split(' ')[1];
   if (!token) return res.status(401).json({ message: "Non autorisé" });
-  
+
   try {
     const decoded = JSON.parse(Buffer.from(token, 'base64').toString());
     const orders = await prisma.order.findMany({
@@ -389,23 +396,23 @@ app.get('/', (req, res) => {
 app.post('/api/profile/role-request', async (req, res) => {
   const token = req.headers.authorization?.split(' ')[1];
   if (!token) return res.status(401).json({ message: "Non autorisé" });
-  
+
   try {
     const decoded = JSON.parse(Buffer.from(token, 'base64').toString());
     const { requestedRole } = req.body;
-    
+
     const existingRequest = await prisma.roleRequest.findFirst({
       where: { userId: decoded.id, status: 'pending' }
     });
-    
+
     if (existingRequest) {
       return res.status(400).json({ message: "Une demande est déjà en attente" });
     }
-    
+
     const request = await prisma.roleRequest.create({
       data: { userId: decoded.id, requestedRole, status: 'pending' }
     });
-    
+
     res.json({ message: "Demande envoyée", request });
   } catch (error) {
     res.status(401).json({ message: "Token invalide" });
@@ -424,17 +431,17 @@ app.put('/api/admin/role-requests/:id/approve', authAdmin, async (req, res) => {
   const id = parseInt(req.params.id);
   const request = await prisma.roleRequest.findUnique({ where: { id } });
   if (!request) return res.status(404).json({ message: "Demande non trouvée" });
-  
+
   await prisma.user.update({
     where: { id: request.userId },
     data: { role: request.requestedRole }
   });
-  
+
   const updatedRequest = await prisma.roleRequest.update({
     where: { id },
     data: { status: 'approved' }
   });
-  
+
   res.json({ message: "Rôle mis à jour", request: updatedRequest });
 });
 
@@ -444,7 +451,7 @@ app.put('/api/admin/role-requests/:id/reject', authAdmin, async (req, res) => {
     where: { id },
     data: { status: 'rejected' }
   });
-  
+
   res.json({ message: "Demande rejetée", request });
 });
 
