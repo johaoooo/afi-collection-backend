@@ -31,14 +31,14 @@ model Gallery {
 }
 
 model Donation {
-  id         Int      @id @default(autoincrement())
-  donorName  String
-  amount     Float
-  email      String?
-  phone      String?
-  message    String?
-  status     String   @default("pending")
-  date       DateTime @default(now())
+  id        Int      @id @default(autoincrement())
+  donorName String
+  amount    Float
+  email     String?
+  phone     String?
+  message   String?
+  status    String   @default("pending")
+  date      DateTime @default(now())
 }
 
 model Testimonial {
@@ -77,28 +77,29 @@ model Message {
 }
 
 model User {
-  id         Int      @id @default(autoincrement())
-  name       String
-  email      String   @unique
-  password   String
-  role       String   @default("client")
-  status     String   @default("active")
-  avatar     String?
-  phone      String?
-  createdAt  DateTime @default(now())
-  lastLogin  DateTime?
+  id           Int           @id @default(autoincrement())
+  name         String
+  email        String        @unique
+  password     String
+  role         String        @default("client")
+  status       String        @default("active")
+  avatar       String?
+  phone        String?
+  createdAt    DateTime      @default(now())
+  lastLogin    DateTime?
+  roleRequests RoleRequest[]  // Relation avec les demandes de rôle
 }
 
 model Order {
-  id           Int      @id @default(autoincrement())
-  customerName String
+  id            Int      @id @default(autoincrement())
+  customerName  String
   customerEmail String?
   customerPhone String?
-  address      String?
-  total        Float
-  status       String   @default("pending")
-  items        String
-  createdAt    DateTime @default(now())
+  address       String?
+  total         Float
+  status        String   @default("pending")
+  items         String
+  createdAt     DateTime @default(now())
 }
 
 model Setting {
@@ -112,4 +113,15 @@ model Category {
   name String @unique
   slug String @unique
   icon String?
+}
+
+model RoleRequest {
+  id            Int      @id @default(autoincrement())
+  userId        Int
+  user          User     @relation(fields: [userId], references: [id])
+  requestedRole String   // "artisan", "etudiant", "manager", "editor"
+  status        String   @default("pending") // pending, approved, rejected
+  message       String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
 }

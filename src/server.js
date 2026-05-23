@@ -2,6 +2,7 @@ const express = require('express');
 const cors = require('cors');
 const dotenv = require('dotenv');
 const prisma = require('./db');
+const bcrypt = require('bcryptjs');
 
 dotenv.config();
 const app = express();
@@ -157,6 +158,42 @@ app.delete('/api/admin/messages/:id', authAdmin, async (req, res) => {
   res.json({ message: 'Supprimé' });
 });
 
+// ============ ROUTES UTILISATEURS (ADMIN) ============
+app.get('/api/admin/users', authAdmin, async (req, res) => {
+  const users = await prisma.user.findMany({
+    select: { id: true, name: true, email: true, role: true, status: true, phone: true, createdAt: true, lastLogin: true }
+  });
+  res.json(users);
+});
+
+app.post('/api/admin/users', authAdmin, async (req, res) => {
+  const { name, email, password, phone, role, status } = req.body;
+  const hashedPassword = password ? await bcrypt.hash(password, 10) : 'temp123';
+  const user = await prisma.user.create({
+    data: { name, email, password: hashedPassword, phone, role: role || 'client', status: status || 'active' }
+  });
+  const { password: _, ...userWithoutPassword } = user;
+  res.status(201).json(userWithoutPassword);
+});
+
+app.put('/api/admin/users/:id', authAdmin, async (req, res) => {
+  const id = parseInt(req.params.id);
+  const { name, email, phone, role, status, password } = req.body;
+  const data = { name, email, phone, role, status };
+  if (password && password.length > 0) {
+    data.password = await bcrypt.hash(password, 10);
+  }
+  const user = await prisma.user.update({ where: { id }, data });
+  const { password: _, ...userWithoutPassword } = user;
+  res.json(userWithoutPassword);
+});
+
+app.delete('/api/admin/users/:id', authAdmin, async (req, res) => {
+  const id = parseInt(req.params.id);
+  await prisma.user.delete({ where: { id } });
+  res.json({ message: 'Utilisateur supprimé' });
+});
+
 // ============ ROUTES PUBLIQUES ============
 app.get('/api/products', async (req, res) => {
   const products = await prisma.product.findMany();
@@ -173,6 +210,11 @@ app.get('/api/testimonials', async (req, res) => {
   res.json(testimonials);
 });
 
+app.get('/api/testimonials/active', async (req, res) => {
+  const testimonials = await prisma.testimonial.findMany({ where: { active: true } });
+  res.json(testimonials);
+});
+
 app.get('/api/formations', async (req, res) => {
   const formations = await prisma.formation.findMany();
   res.json(formations);
@@ -183,152 +225,84 @@ app.post('/api/messages', async (req, res) => {
   res.status(201).json({ message: 'Message envoyé', id: message.id });
 });
 
-// ============ DÉMARRAGE ============
-app.listen(PORT, () => console.log(`✅ Backend sur http://localhost:${PORT}`));
-
 // ============ AUTHENTIFICATION UTILISATEURS ============
 
-// Inscription
+// Inscription avec hashage bcrypt
 app.post('/api/register', async (req, res) => {
-  const { name, email, password, phone } = req.body;
-  
-  // Vérifier si l'utilisateur existe déjà
-  const existingUser = await prisma.user.findUnique({ where: { email } });
-  if (existingUser) {
-    return res.status(400).json({ message: "Cet email est déjà utilisé" });
-  }
-  
-  // Créer l'utilisateur (mot de passe en clair pour le moment, à hasher plus tard)
-  const user = await prisma.user.create({
-    data: {
-      name,
-      email,
-      password,
-      phone,
-      role: "client",
-      status: "active"
-    }
-  });
-  
-  const { password: _, ...userWithoutPassword } = user;
-  res.status(201).json({ message: "Inscription réussie", user: userWithoutPassword });
-});
-
-// Connexion
-app.post('/api/login', async (req, res) => {
-  const { email, password } = req.body;
-  
-  const user = await prisma.user.findUnique({ where: { email } });
-  
-  if (!user || user.password !== password) {
-    return res.status(401).json({ message: "Email ou mot de passe incorrect" });
-  }
-  
-  if (user.status !== "active") {
-    return res.status(403).json({ message: "Compte désactivé" });
-  }
-  
-  // Mettre à jour la dernière connexion
-  await prisma.user.update({
-    where: { id: user.id },
-    data: { lastLogin: new Date() }
-  });
-  
-  const { password: _, ...userWithoutPassword } = user;
-  const token = Buffer.from(JSON.stringify({ id: user.id, email: user.email, role: user.role })).toString('base64');
-  
-  res.json({ token, user: userWithoutPassword, message: "Connexion réussie" });
-});
-
-// Obtenir son profil
-app.get('/api/profile', async (req, res) => {
-  const token = req.headers.authorization?.split(' ')[1];
-  if (!token) return res.status(401).json({ message: "Non autorisé" });
-  
   try {
-    const decoded = JSON.parse(Buffer.from(token, 'base64').toString());
-    const user = await prisma.user.findUnique({
-      where: { id: decoded.id },
-      select: { id: true, name: true, email: true, role: true, phone: true, avatar: true, createdAt: true }
+    const { name, email, password, phone } = req.body;
+
+    // Validation basique
+    if (!name || !email || !password) {
+      return res.status(400).json({ message: "Champs obligatoires manquants" });
+    }
+
+    const existingUser = await prisma.user.findUnique({ where: { email } });
+    if (existingUser) {
+      return res.status(400).json({ message: "Cet email est déjà utilisé" });
+    }
+
+    // Hash du mot de passe
+    const hashedPassword = await bcrypt.hash(password, 10);
+
+    const user = await prisma.user.create({
+      data: {
+        name,
+        email,
+        password: hashedPassword,
+        phone: phone || null,
+        role: "client",
+        status: "active"
+      }
     });
-    res.json(user);
-  } catch {
-    res.status(401).json({ message: "Token invalide" });
+
+    const { password: _, ...userWithoutPassword } = user;
+    res.status(201).json({ message: "Inscription réussie", user: userWithoutPassword });
+
+  } catch (error) {
+    console.error("❌ Erreur register:", error);
+    res.status(500).json({ message: "Erreur serveur", detail: error.message });
   }
 });
 
-// ============ ROUTES UTILISATEURS (ADMIN) ============
-app.get('/api/admin/users', authAdmin, async (req, res) => {
-  const users = await prisma.user.findMany({
-    select: { id: true, name: true, email: true, role: true, status: true, phone: true, createdAt: true, lastLogin: true }
-  });
-  res.json(users);
-});
-
-app.post('/api/admin/users', authAdmin, async (req, res) => {
-  const { name, email, password, phone, role, status } = req.body;
-  const user = await prisma.user.create({
-    data: { name, email, password: password || 'temp123', phone, role: role || 'client', status: status || 'active' }
-  });
-  const { password: _, ...userWithoutPassword } = user;
-  res.status(201).json(userWithoutPassword);
-});
-
-app.put('/api/admin/users/:id', authAdmin, async (req, res) => {
-  const id = parseInt(req.params.id);
-  const { name, email, phone, role, status, password } = req.body;
-  const data = { name, email, phone, role, status };
-  if (password && password.length > 0) data.password = password;
-  const user = await prisma.user.update({ where: { id }, data });
-  const { password: _, ...userWithoutPassword } = user;
-  res.json(userWithoutPassword);
-});
-
-app.delete('/api/admin/users/:id', authAdmin, async (req, res) => {
-  const id = parseInt(req.params.id);
-  await prisma.user.delete({ where: { id } });
-  res.json({ message: 'Utilisateur supprimé' });
-});
-
-// ============ MIDDLEWARE DE VÉRIFICATION DES RÔLES ============
-const checkRole = (allowedRoles) => {
-  return async (req, res, next) => {
-    const token = req.headers.authorization?.split(' ')[1];
-    if (!token) return res.status(401).json({ message: "Non autorisé" });
+// Connexion avec bcrypt
+app.post('/api/login', async (req, res) => {
+  try {
+    const { email, password } = req.body;
     
-    try {
-      const decoded = JSON.parse(Buffer.from(token, 'base64').toString());
-      const user = await prisma.user.findUnique({ where: { id: decoded.id } });
-      
-      if (!user || !allowedRoles.includes(user.role)) {
-        return res.status(403).json({ message: "Accès interdit" });
-      }
-      req.user = user;
-      next();
-    } catch {
-      res.status(401).json({ message: "Token invalide" });
+    const user = await prisma.user.findUnique({ where: { email } });
+    
+    if (!user) {
+      return res.status(401).json({ message: "Email ou mot de passe incorrect" });
     }
-  };
-};
-
-// Routes protégées par rôle
-app.get('/api/admin/users', checkRole(['admin', 'super_admin']), async (req, res) => {
-  const users = await prisma.user.findMany();
-  res.json(users);
+    
+    // Comparer avec bcrypt
+    const isValidPassword = await bcrypt.compare(password, user.password);
+    
+    if (!isValidPassword) {
+      return res.status(401).json({ message: "Email ou mot de passe incorrect" });
+    }
+    
+    if (user.status !== "active") {
+      return res.status(403).json({ message: "Compte désactivé" });
+    }
+    
+    await prisma.user.update({
+      where: { id: user.id },
+      data: { lastLogin: new Date() }
+    });
+    
+    const { password: _, ...userWithoutPassword } = user;
+    const token = Buffer.from(JSON.stringify({ id: user.id, email: user.email, role: user.role })).toString('base64');
+    
+    res.json({ token, user: userWithoutPassword, message: "Connexion réussie" });
+  } catch (error) {
+    console.error("❌ Erreur login:", error);
+    res.status(500).json({ message: "Erreur serveur" });
+  }
 });
 
-app.get('/api/admin/products', checkRole(['admin', 'manager', 'editor']), async (req, res) => {
-  const products = await prisma.product.findMany();
-  res.json(products);
-});
-
-app.get('/api/admin/orders', checkRole(['admin', 'manager']), async (req, res) => {
-  const orders = await prisma.order.findMany();
-  res.json(orders);
-});
-
-// ============ ROUTES CLIENT ============
-// Obtenir son profil
+// Profil utilisateur
 app.get('/api/profile', async (req, res) => {
   const token = req.headers.authorization?.split(' ')[1];
   if (!token) return res.status(401).json({ message: "Non autorisé" });
@@ -405,7 +379,74 @@ app.put('/api/admin/settings', authAdmin, async (req, res) => {
   res.json({ message: "Paramètres mis à jour" });
 });
 
-// Route racine pour tester
+// Route racine
 app.get('/', (req, res) => {
   res.json({ message: 'API AFI Collection en ligne', status: 'ok' });
 });
+
+// ============ GESTION DES DEMANDES DE RÔLE ============
+
+app.post('/api/profile/role-request', async (req, res) => {
+  const token = req.headers.authorization?.split(' ')[1];
+  if (!token) return res.status(401).json({ message: "Non autorisé" });
+  
+  try {
+    const decoded = JSON.parse(Buffer.from(token, 'base64').toString());
+    const { requestedRole } = req.body;
+    
+    const existingRequest = await prisma.roleRequest.findFirst({
+      where: { userId: decoded.id, status: 'pending' }
+    });
+    
+    if (existingRequest) {
+      return res.status(400).json({ message: "Une demande est déjà en attente" });
+    }
+    
+    const request = await prisma.roleRequest.create({
+      data: { userId: decoded.id, requestedRole, status: 'pending' }
+    });
+    
+    res.json({ message: "Demande envoyée", request });
+  } catch (error) {
+    res.status(401).json({ message: "Token invalide" });
+  }
+});
+
+app.get('/api/admin/role-requests', authAdmin, async (req, res) => {
+  const requests = await prisma.roleRequest.findMany({
+    include: { user: { select: { id: true, name: true, email: true, phone: true } } },
+    orderBy: { createdAt: 'desc' }
+  });
+  res.json(requests);
+});
+
+app.put('/api/admin/role-requests/:id/approve', authAdmin, async (req, res) => {
+  const id = parseInt(req.params.id);
+  const request = await prisma.roleRequest.findUnique({ where: { id } });
+  if (!request) return res.status(404).json({ message: "Demande non trouvée" });
+  
+  await prisma.user.update({
+    where: { id: request.userId },
+    data: { role: request.requestedRole }
+  });
+  
+  const updatedRequest = await prisma.roleRequest.update({
+    where: { id },
+    data: { status: 'approved' }
+  });
+  
+  res.json({ message: "Rôle mis à jour", request: updatedRequest });
+});
+
+app.put('/api/admin/role-requests/:id/reject', authAdmin, async (req, res) => {
+  const id = parseInt(req.params.id);
+  const request = await prisma.roleRequest.update({
+    where: { id },
+    data: { status: 'rejected' }
+  });
+  
+  res.json({ message: "Demande rejetée", request });
+});
+
+// ============ DÉMARRAGE ============
+app.listen(PORT, () => console.log(`✅ Backend sur http://localhost:${PORT}`));
