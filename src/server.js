@@ -404,3 +404,8 @@ app.put('/api/admin/settings', authAdmin, async (req, res) => {
   }
   res.json({ message: "Paramètres mis à jour" });
 });
+
+// Route racine pour tester
+app.get('/', (req, res) => {
+  res.json({ message: 'API AFI Collection en ligne', status: 'ok' });
+});
