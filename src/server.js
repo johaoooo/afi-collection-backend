@@ -42,7 +42,18 @@ app.get('/api/admin/products', authAdmin, async (req, res) => {
 });
 
 app.post('/api/admin/products', authAdmin, async (req, res) => {
-  const product = await prisma.product.create({ data: req.body });
+  const { name, price, category, description, icon, stock, cloudinaryImage } = req.body;
+  const product = await prisma.product.create({
+    data: {
+      name,
+      price: parseFloat(price),
+      category,
+      description,
+      icon,
+      stock: parseInt(stock) || 0,
+      cloudinaryImage
+    }
+  });
   res.status(201).json(product);
 });
 
@@ -457,3 +468,86 @@ app.put('/api/admin/role-requests/:id/reject', authAdmin, async (req, res) => {
 
 // ============ DÉMARRAGE ============
 app.listen(PORT, () => console.log(`✅ Backend sur http://localhost:${PORT}`));
+
+// ============ KKIAPAY PAYMENT ============
+
+// Vérifier un paiement après callback
+app.post('/api/payment/verify', async (req, res) => {
+  const { transactionId } = req.body;
+
+  try {
+    const response = await fetch(`https://api-sandbox.kkiapay.me/api/v1/transactions/status`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-private-key': process.env.KKIAPAY_PRIVATE_KEY,
+        'x-secret-key': process.env.KKIAPAY_SECRET,
+      },
+      body: JSON.stringify({ transactionId })
+    });
+
+    const data = await response.json();
+
+    if (data.status === 'SUCCESS') {
+      // Créer la commande en DB
+      const order = await prisma.order.create({
+        data: {
+          customerName: data.customerName || 'Client',
+          customerEmail: data.customerEmail || '',
+          customerPhone: data.customerPhone || '',
+          address: 'Bénin',
+          total: data.amount,
+          status: 'paid',
+          items: JSON.stringify([])
+        }
+      });
+
+      // Envoyer email de confirmation si nodemailer configuré
+      res.json({ success: true, order, transaction: data });
+    } else {
+      res.status(400).json({ success: false, message: 'Paiement non confirmé', data });
+    }
+  } catch (err) {
+    console.error('KKiaPay verify error:', err);
+    res.status(500).json({ success: false, message: err.message });
+  }
+});
+
+// ============ KKIAPAY PAYMENT ============
+app.post('/api/payment/verify', async (req, res) => {
+  const { transactionId } = req.body;
+
+  try {
+    const response = await fetch(`https://api-sandbox.kkiapay.me/api/v1/transactions/status`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-private-key': process.env.KKIAPAY_PRIVATE_KEY,
+        'x-secret-key': process.env.KKIAPAY_SECRET,
+      },
+      body: JSON.stringify({ transactionId })
+    });
+
+    const data = await response.json();
+
+    if (data.status === 'SUCCESS') {
+      const order = await prisma.order.create({
+        data: {
+          customerName: data.customerName || 'Client',
+          customerEmail: data.customerEmail || '',
+          customerPhone: data.customerPhone || '',
+          address: 'Bénin',
+          total: data.amount,
+          status: 'paid',
+          items: JSON.stringify([])
+        }
+      });
+      res.json({ success: true, order, transaction: data });
+    } else {
+      res.status(400).json({ success: false, message: 'Paiement non confirmé', data });
+    }
+  } catch (err) {
+    console.error('KKiaPay verify error:', err);
+    res.status(500).json({ success: false, message: err.message });
+  }
+});
