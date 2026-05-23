@@ -467,6 +467,18 @@ app.put('/api/admin/role-requests/:id/reject', authAdmin, async (req, res) => {
 });
 
 // ============ DÉMARRAGE ============
+
+// GET toutes les commandes (admin)
+app.get('/api/admin/orders', authAdmin, async (req, res) => {
+  try {
+    const orders = await prisma.order.findMany({
+      orderBy: { createdAt: 'desc' }
+    });
+    res.json(orders);
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+});
 app.listen(PORT, () => console.log(`✅ Backend sur http://localhost:${PORT}`));
 
 // ============ KKIAPAY PAYMENT ============
